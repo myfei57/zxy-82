@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>TankFarm 倒罐操作</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">总览</a>
+    <a href="/tanks">储罐</a>
+    <a href="/transfer">倒罐</a>
+    <a href="/interlock">联锁</a>
+    <a href="/alarms">告警</a>
+  </nav>
+  <main>
+    <h1>倒罐操作</h1>
+    <section>
+      <h2>泵与阀门</h2>
+      <div id="pump-status"></div>
+      <button onclick="startPump('pump-a')">启动 A 泵</button>
+      <button onclick="startPump('pump-b')">启动 B 泵</button>
+      <button onclick="openInlet()">开启进料阀</button>
+      <button onclick="refillInlet()">再进料</button>
+      <button onclick="fillTank()">进料 100 mm</button>
+      <button onclick="drawTank()">出料 100 mm</button>
+    </section>
+    <section>
+      <h2>倒罐切换</h2>
+      <button onclick="changeTank()">切换新罐</button>
+      <button onclick="retryChange()">重试切换</button>
+    </section>
+    <section>
+      <h2>出口压力设定</h2>
+      <form id="header-form">
+        <label>泵 <select id="header-pump"><option value="pump-a">A 泵</option><option value="pump-b">B 泵</option></select></label>
+        <label>设定 kPa <input id="header-value" type="number" value="300" step="10"></label>
+        <button type="submit">写入设定</button>
+      </form>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+  <script>renderTransfer();</script>
+</body>
+</html>

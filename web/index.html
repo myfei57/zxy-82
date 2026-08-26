@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>TankFarm 罐区总览</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/">总览</a>
+    <a href="/tanks">储罐</a>
+    <a href="/transfer">倒罐</a>
+    <a href="/interlock">联锁</a>
+    <a href="/alarms">告警</a>
+  </nav>
+  <main>
+    <h1>罐区总览</h1>
+    <section id="overview" class="cards"></section>
+    <section>
+      <h2>实时状态灯</h2>
+      <div id="status-lights" class="lights"></div>
+    </section>
+    <section>
+      <h2>最近审计</h2>
+      <ul id="audit-list"></ul>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+  <script>renderOverview();</script>
+</body>
+</html>
