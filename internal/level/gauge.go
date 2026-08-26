@@ -14,6 +14,12 @@ func (lv *Level) GaugeSwitch(tankID string, gaugeID string) error {
 		return model.ErrUnknownTank
 	}
 	state.GaugeID = gaugeID
+	// A fresh gauge must be confirmed before its reading may feed the
+	// interlock. Invalidate the previous confirmation and raise a new
+	// confirm sequence so ReadConfirmed rejects the stale pre-switch
+	// reading until ConfirmGauge accepts the pending switch.
+	state.Confirmed = false
+	state.ConfirmSeq++
 	lv.states[tankID] = state
 	lv.bus.Publish(model.Event{
 		Type:  model.EventGaugeSwitched,
