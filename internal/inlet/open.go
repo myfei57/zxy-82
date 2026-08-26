@@ -16,6 +16,13 @@ type ValveOpener interface {
 }
 
 func (in *Inlet) Open(tankID string, checker InertChecker, opener ValveOpener) error {
+	confirmed, err := checker.Check(in.tankID)
+	if err != nil {
+		return err
+	}
+	if !confirmed {
+		return model.ErrInertNotConfirmed
+	}
 	if err := opener.OpenValve(in.valveID); err != nil {
 		return err
 	}
